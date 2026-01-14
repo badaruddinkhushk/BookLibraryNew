@@ -1,0 +1,89 @@
+<html>
+    <head><title>Book Library</title></head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* body{
+            background-color: black;
+            color:white;
+        } */
+        h1{
+            background-color: blue;
+            color:white;
+            height:50px;
+            text-align: center;
+            padding-top:20px;
+        }
+        ul{
+            border:2px solid white;
+            padding:12px;
+            /* width: 40%; */
+            /* display: block; */
+            margin:0;
+        }
+        ul li {
+            /* margin-top:30px; */
+            display: inline-block;
+        }
+        #add_book_link{
+            background-color: blue;
+            padding:10px 10px;
+            color:white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        #delete_button{
+            padding:12px 20px;
+            background-color: red;
+            color:white;
+            text-decoration: none;
+            margin-right:15px;
+            font-weight: bold;
+            /* margin-top:10px; */
+        }
+        #editbutton{
+            padding:10px 20px;
+            background-color:darkgreen;
+            color:white;
+            font-weight: bold;
+            text-decoration: none;
+            margin-left:12px;
+        }
+        #pdf_generate{
+            padding:10px 22px;
+            background-color:purple;
+            color:white;
+            font-weight: bold;
+            text-decoration: none;
+            margin-left:8px;
+        }
+        #editbutton:hover{
+            background-color: lightgreen;
+            color:black;
+        }
+        #pdf_generate:hover{
+            background-color: rgb(173, 103, 173);
+            color:black
+        }
+        #delete_button:hover{
+            background-color:pink;
+            color:black;
+        }
+    </style>
+    <body>
+        <h1>My Library</h1>
+            {%if books%}
+                {%for data in books%}
+                    <ul>
+                        <a id = "delete_button" href="{{url_for('delete_book',delete_id=data.id)}}"><i class ="fa fa-trash"></i></a><li>Id:{{data.id}} - Title: {{data.title}} - Author: {{data.author}} - Rating: {{data.rating}}/10</li><a id = "editbutton" href="{{url_for('edit_rating',id=data.id)}}"><i class ="fa fa-pencil"></i></a><a id = "pdf_generate"href="#"><i class="fas fa-file-pdf"></i></a>
+                    </ul>
+                {%endfor%}
+            {% else %}
+                <p>No Records</p>
+            {%endif%}
+        <br>
+        <br>
+        <br>
+        <a id = "add_book_link"href = "{{url_for('add_book')}}">Add New Book</a>
+    </body>
+</html>

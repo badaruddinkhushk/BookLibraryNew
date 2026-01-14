@@ -1,0 +1,5 @@
+.venv
+DS_Store
+cafes.db
+newBook_Collections.db
+books_collection.db

@@ -1,0 +1,16 @@
+<html>
+    <head><title>Add Book</title></head>
+    <body>
+        <form method='POST' action='{{url_for("add_book")}}'>
+            <label>ID:</label>
+            <input type = "text" name = "id_book">
+            <label>Book title:</label>
+            <input type="text" name="title">
+            <label>Book Author:</label>
+            <input type="text" name="author">
+            <label>Book Rating:</label>
+            <input type="text" name="rating">
+            <input type ="submit" value = "Add">
+        </form>
+    </body>
+</html>

@@ -1,0 +1,18 @@
+<html>
+    <head><title>Add Book</title></head>
+    <body>
+        <h1>Edit Rating</h1>
+        <form method='POST' action='{{url_for("edit_rating",id=book_id)}}'>
+            {% for book in books%}
+                {%if book.id == book_id%}
+                <p>Current Book Name: {{book.title}}</p>
+                <p>Current Book Name: {{book.rating}}</p>
+                <br>
+                <label>Enter new Rating:</label>
+                <input type="text" name = "new_rating">
+                <input type="submit" value="Update">
+                {%endif%}
+            {%endfor%}    
+        </form>
+    </body>
+</html>

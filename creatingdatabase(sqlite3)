@@ -1,0 +1,8 @@
+ Create a new project and inside the main.py file import the sqlite3 module.
+
+import sqlite3
+2. Now create a connection to a new database (if the database does not exist then it will be created).
+
+db = sqlite3.connect("books-collection.db")
+3. Run main.py and you should see a new file appear in PyCharm called books-collection.db
+
